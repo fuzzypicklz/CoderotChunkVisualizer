@@ -1,6 +1,6 @@
 # CoderotChunkVisualizer
 
-Visualizes the random values that are used to modify terrain generation by [FibbWare's Coderot mod for Minecraft](https://github.com/FibbWare/Coderot)
+Visualizes the values that are used to modify terrain generation by [FibbWare's Coderot mod for Minecraft](https://github.com/FibbWare/Coderot)
 
 ## Install instructions
 1. Install python 3
