@@ -1,6 +1,8 @@
 # CoderotChunkVisualizer
 
 Visualizes the values that are used to modify terrain generation by [FibbWare's Coderot mod for Minecraft](https://github.com/FibbWare/Coderot)
+<img width="2560" height="1440" alt="2026-12-09_02 59 26" src="https://github.com/user-attachments/assets/cc9a7c6e-f742-45b7-a328-fe80b8b0181f" />
+<img width="1025" height="709" alt="image" src="https://github.com/user-attachments/assets/028181c9-141b-4d84-8cdf-d239757e18f9" />
 
 ## Install instructions
 1. Install python 3
