@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chunk Operation Multiplier Visualizer</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <h1>Chunk Operation Multiplier Visualizer</h1>
+        <p>Load a Minecraft <code>.dat</code> NBT file. Five multipliers → color-wheel mix. Select a chunk for its pentagon.</p>
+      </div>
+      <div class="controls">
+        <label class="file-btn">
+          Load .dat / JSON
+          <input
+            id="fileInput"
+            type="file"
+            accept=".dat,.nbt,.json,application/octet-stream,application/json"
+            hidden
+          />
+        </label>
+        <span id="status" class="status">Loading…</span>
+      </div>
+    </header>
+
+    <details class="filter-drawer">
+      <summary class="filter-summary">
+        <span>Search &amp; filters</span>
+        <span id="filterStatus" class="muted filter-note">Collapsed</span>
+      </summary>
+      <section class="filter-panel">
+        <div class="filter-block">
+          <div class="filter-heading">Go to chunk</div>
+          <div class="filter-row">
+            <label>X <input id="gotoX" type="number" step="1" placeholder="chunk_x" /></label>
+            <label>Z <input id="gotoZ" type="number" step="1" placeholder="chunk_z" /></label>
+            <button type="button" id="gotoBtn" class="action-btn">Go</button>
+          </div>
+          <div id="gotoStatus" class="muted filter-note"></div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-heading">
+            Coordinate range
+            <label class="inline-check"><input id="coordFilterEnabled" type="checkbox" /> enable</label>
+          </div>
+          <div class="coord-range-grid">
+            <label>X min <input id="xMin" type="number" step="1" /></label>
+            <label>X max <input id="xMax" type="number" step="1" /></label>
+            <label>Z min <input id="zMin" type="number" step="1" /></label>
+            <label>Z max <input id="zMax" type="number" step="1" /></label>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-heading">
+            Multiplier ranges
+            <span class="muted">(value − 1 — enable any combination)</span>
+          </div>
+          <div id="metricFilters" class="metric-filters"></div>
+          <div class="filter-row">
+            <button type="button" id="resetFiltersBtn" class="action-btn secondary">Reset filters</button>
+          </div>
+        </div>
+      </section>
+    </details>
+
+    <main class="main">
+      <section class="map-panel">
+        <div class="panel-title">
+          <span>Chunk grid</span>
+          <span id="hoverInfo" class="muted">Hover a square</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="mapCanvas"></canvas>
+          <div class="coord-legend" title="Horizontal axis is chunk x, vertical axis is chunk z">(x, z)</div>
+        </div>
+        <p class="muted tip">Scroll to zoom, right-drag to pan.</p>
+      </section>
+
+      <aside class="detail-panel">
+        <div class="panel-title">
+          <span>Selected chunk</span>
+          <span id="selectedLabel" class="muted">None</span>
+        </div>
+        <label class="inline-check wheel-scale-toggle">
+          <input id="logWheelScale" type="checkbox" />
+          Logarithmic wheel scale
+        </label>
+        <canvas id="wheelCanvas" width="420" height="420"></canvas>
+        <div class="hue-rotate">
+          <label for="hueRotate">Rotate colors</label>
+          <input id="hueRotate" type="range" min="0" max="360" step="1" value="0" />
+          <span id="hueRotateReadout" class="muted">0°</span>
+        </div>
+        <div id="metricTable" class="metric-table"></div>
+        <div class="swatch-row">
+          <div id="mixReadout" class="mix-readout muted">Select a chunk</div>
+        </div>
+        <p class="muted tip">
+          Each metric owns an equal slice of the color wheel.
+          Cell color = mix weighted by |value − 1| (or log weights when enabled).
+          If value &lt; 1, that metric’s color is inverted and its pentagon
+          vertex flips to the opposite angle (+180°) on the wheel.
+          Vertex radius uses the same linear/log mapping.
+        </p>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
